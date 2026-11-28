@@ -2,6 +2,33 @@
 
 Preview inserts, updates, duplicate keys, and ambiguous dates before importing a CSV. Run it in Claude Code or directly from the terminal. The tool reads local files and writes a JSON report to stdout.
 
+
+## At a glance
+
+| Input | Output | Best for |
+|---|---|---|
+| Baseline and incoming CSV | JSON change preview | Reviewing imports before writing data |
+
+```mermaid
+flowchart LR
+ A[Baseline CSV] --> C[Compare keys and values]
+ B[Incoming CSV] --> C
+ C --> D[Review changes and blocked rows]
+ D --> E[Separate import decision]
+```
+
+## Example impact
+
+The documented six-row fixture contains three blocked rows. The chart compares a hypothetical unchecked import that attempts every row with the preview's reported blocked rows being withheld by the operator. It is a scenario, not a timed benchmark; the plugin does not perform or enforce the import.
+
+```text
+Risky rows submitted (lower is better)
+Without review   ███  3
+With preview          0
+```
+
+A careful manual review can also reach zero. No speed or accuracy advantage over manual review has been measured.
+
 ## Install
 
 Use Python 3.10 or newer. Install the commands into a virtual environment and keep that environment active when starting Claude Code. You can also use `pipx install .` for a persistent command on your PATH.
