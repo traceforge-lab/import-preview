@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "traceforge-import-preview"
+version = "0.1.0"
+description = "Preview inserts, updates, duplicate keys, and ambiguous dates before importing a CSV."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/traceforge-lab/import-preview"
+
+[project.scripts]
+import-preview = "import_preview:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+py-modules = ["import_preview"]

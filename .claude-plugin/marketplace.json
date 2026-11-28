@@ -1,0 +1,13 @@
+{
+  "name": "traceforge-import-preview",
+  "owner": {
+    "name": "TraceForge Lab"
+  },
+  "description": "Preview inserts, updates, duplicate keys, and ambiguous dates before importing a CSV.",
+  "plugins": [
+    {
+      "name": "import-preview",
+      "source": "./plugins/import-preview"
+    }
+  ]
+}
